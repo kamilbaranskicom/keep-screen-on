@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/all" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:paddingTop="11dp">
+    <LinearLayout android:id="@+id/face" android:layout_width="60dp" android:layout_height="60dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/face_off">
+        <ImageView android:id="@+id/sun" android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/sun"/>
+        <TextView android:id="@+id/left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/on_sun" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" android:visibility="gone"/>
+    </LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/app_name" android:textSize="11sp" android:textColor="#FFFFFFFF" android:shadowColor="#80000000" android:shadowRadius="3" android:shadowDy="1" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
