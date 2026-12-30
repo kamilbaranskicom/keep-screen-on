@@ -18,6 +18,14 @@ I wrote it for a Xiaomi phone with HyperOS, where the usual trick (a wake lock h
 
 English and Polish. Light and dark theme.
 
+## Install
+
+1. Download `KeepScreenOn.apk` from the [latest release](https://github.com/kamilbaranskicom/keep-screen-on/releases/latest) and open it on the phone.
+2. Open the app and allow it to modify system settings.
+3. Edit your quick settings and drag the "Keep screen on" tile where you want it.
+
+Needs Android 11 or newer.
+
 ## How it works
 
 The app sets a very long system screen timeout and puts yours back when it is done. Your own value is saved first and restored even if the system kills the app, the phone restarts or the app is updated.
@@ -49,3 +57,7 @@ The first build creates `key.jks`. Keep it: updates must be signed with the same
 ## Similar apps
 
 [Caff](https://f-droid.org/repository/browse/?fdid=cc.goll.caff), [Keep Screen On](https://f-droid.org/en/packages/com.elasticrock.keepscreenon) and [KeepOn](https://f-droid.org/en/packages/fr.twentynine.keepon/) do much the same and are more mature.
+
+## License
+
+[MIT](LICENSE)
