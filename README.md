@@ -11,7 +11,7 @@ I wrote it for a Xiaomi phone with HyperOS, where the usual trick (a wake lock h
 - **Tap the tile:** keep the screen on until you tap again.
 - **Hold the tile, or open the app:** a menu with
   - how long to stay on: 15 or 30 minutes, 1, 2 or 4 hours, or until you switch it off,
-  - your usual screen timeout. A dot marks your default, and one tap brings it back. Hold a time to make it the new default,
+  - your usual screen timeout. Choosing one takes effect at once and also ends keeping the screen on. A dot marks your default, and one tap brings it back. Hold a time to make it the new default,
   - shortcuts to the system's screen timeout page and to the app's own settings (battery and autostart).
 - **Widget:** a 1×1 widget that looks like an app icon, lights up while the screen is kept on and shows the time left. It is there because Android does not let an app change its real icon that way.
 - **Power button:** switches the screen off as always, and also ends keeping it on, so the phone does not stay lit in your pocket.

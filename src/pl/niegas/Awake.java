@@ -55,7 +55,10 @@ public class Awake extends Service {
 
     static void start(Context c, int minutes) { c.startForegroundService(new Intent(c, Awake.class).putExtra("minutes", minutes)); }
 
-    static void stop(Context c) { c.stopService(new Intent(c, Awake.class)); }
+    static void stop(Context c) {
+        on = false; // at once, so that an open menu shows it without waiting for onDestroy
+        c.stopService(new Intent(c, Awake.class));
+    }
 
     /** The user's own timeout, also while the long one is in force. */
     static int usual(Context c) {
@@ -72,9 +75,11 @@ public class Awake extends Service {
 
     static void setBase(Context c, int ms) { c.getSharedPreferences("app", 0).edit().putInt("base", ms).commit(); }
 
+    /** Takes effect at once: choosing a usual timeout also ends keeping the screen on. */
     static void setUsual(Context c, int ms) {
-        if (c.getSharedPreferences("app", 0).getInt("timeout", 0) > 0) c.getSharedPreferences("app", 0).edit().putInt("timeout", ms).commit();
-        else Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, ms);
+        c.getSharedPreferences("app", 0).edit().remove("timeout").commit(); // nothing left for onDestroy to put back
+        Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, ms);
+        if (on) stop(c);
     }
 
     static String untilText(Context c) { return until == 0 ? null : c.getString(R.string.until, android.text.format.DateFormat.getTimeFormat(c).format(until)); }
